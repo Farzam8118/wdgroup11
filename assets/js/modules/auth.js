@@ -28,7 +28,7 @@ function showLoginMessage(panel, message, isError = true) {
 function getCredentials(identifier, password) {
   const email = identifier.trim().toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-    throw new Error("«admin» نام کاربری پیش‌فرض نیست. ایمیل واقعی حساب ثبت‌شده در Supabase را وارد کنید.");
+    throw new Error("ایمیل معتبر حساب را وارد کنید.");
   }
   return { email, password };
 }
@@ -48,7 +48,7 @@ export function initLoginPage() {
       const secret = password.value;
 
       if (!identifier || !secret) {
-        showLoginMessage(panel, "ایمیل حساب و رمز عبور را کامل وارد کنید.");
+        showLoginMessage(panel, role === "admin" ? "نام کاربری و رمز عبور را کامل وارد کنید." : "ایمیل و رمز عبور را کامل وارد کنید.");
         (!identifier ? username : password).focus();
         return;
       }
@@ -58,16 +58,38 @@ export function initLoginPage() {
       showLoginMessage(panel, "در حال بررسی اطلاعات ورود...", false);
 
       try {
-        const { data, error } = await supabase.auth.signInWithPassword(
-          getCredentials(identifier, secret)
-        );
+        let authenticatedUser;
 
-        if (error) throw error;
+        if (role === "admin") {
+          const { data: loginData, error: loginError } = await supabase.functions.invoke(
+            "admin-demo-login",
+            { body: { username: identifier, password: secret } }
+          );
+          if (loginError) throw loginError;
+
+          const { data: verified, error: verifyError } = await supabase.auth.verifyOtp({
+            email: loginData.email,
+            token_hash: loginData.token_hash,
+            type: "magiclink"
+          });
+          if (verifyError) throw verifyError;
+          authenticatedUser = verified.user;
+        } else {
+          const { data, error } = await supabase.auth.signInWithPassword(
+            getCredentials(identifier, secret)
+          );
+          if (error) throw error;
+          authenticatedUser = data.user;
+        }
+
+        if (!authenticatedUser) {
+          throw new Error("ورود انجام نشد. دوباره تلاش کنید.");
+        }
 
         const { data: profile, error: profileError } = await supabase
           .from("profiles")
           .select("role, full_name")
-          .eq("id", data.user.id)
+          .eq("id", authenticatedUser.id)
           .maybeSingle();
 
         if (profileError) throw profileError;
