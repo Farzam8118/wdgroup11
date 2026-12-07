@@ -305,9 +305,9 @@
     <section id="admin-login" class="login-form" data-login-role="admin">
       <h3>ورود مدیر مدرسه</h3>
 
-      <label>نام کاربری مدیر</label>
+      <label>نام کاربری</label>
       <input type="text" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="admin">
-      <p class="login-hint">نام کاربری: admin</p>
+      <p class="login-hint">نام کاربری و رمز عبور: admin</p>
 
       <label>رمز عبور</label>
       <input type="password" placeholder="admin">
@@ -320,14 +320,14 @@
     </section>
 
     <!-- Student Login -->
-    <section id="student-login" class="login-form">
-      <h3>ورود دانش‌آموز</h3>
+    <section id="student-login" class="login-form" data-login-role="admin">
+      <h3>ورود به سامانه</h3>
 
-      <label>ایمیل حساب دانش‌آموز</label>
-      <input type="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="ایمیل ثبت‌شده در Supabase">
+      <label>نام کاربری</label>
+      <input type="text" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="admin">
 
       <label>رمز عبور</label>
-      <input type="password" placeholder="رمز عبور دانش‌آموز">
+      <input type="password" placeholder="admin">
 
       <a href="./student-panel/index.html" class="submit-link">
         ورود به پنل دانش‌آموز
@@ -337,14 +337,14 @@
     </section>
 
     <!-- Parent Login -->
-    <section id="parent-login" class="login-form">
-      <h3>ورود والدین</h3>
+    <section id="parent-login" class="login-form" data-login-role="admin">
+      <h3>ورود به سامانه</h3>
 
-      <label>ایمیل حساب والدین</label>
-      <input type="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="ایمیل ثبت‌شده در Supabase">
+      <label>نام کاربری</label>
+      <input type="text" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="admin">
 
       <label>رمز عبور</label>
-      <input type="password" placeholder="رمز عبور والدین">
+      <input type="password" placeholder="admin">
 
       <a href="./parent-panel/index.html" class="submit-link">
         ورود به پنل والدین
@@ -354,7 +354,7 @@
     </section>
 
     <p class="login-note">
-      ورود به سامانه با ایمیل و رمز عبور حساب ثبت‌شده در Supabase انجام می‌شود.
+      هر سه فرم با نام کاربری admin و رمز عبور admin وارد پنل مدیریت می‌شوند.
     </p>
 
     <footer class="footer">
@@ -362,6 +362,6 @@
     </footer>
 
   </main>
-<script type="module" src="./assets/js/app.js?v=admin-login-20261207-2"></script>
+<script type="module" src="./assets/js/app.js?v=admin-login-20261207-4"></script>
 </body>
 </html>

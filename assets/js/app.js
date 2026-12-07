@@ -1,4 +1,4 @@
-import { initLoginPage, enforcePanelRole } from "./modules/auth.js?v=admin-login-20261207-2";
+import { initLoginPage, enforcePanelRole } from "./modules/auth.js?v=admin-login-20261207-4";
 import { initAdminPanel } from "./modules/admin.js";
 import { initStudentPanel } from "./modules/student.js";
 import { initParentPanel } from "./modules/parent.js";

@@ -25,22 +25,13 @@ function showLoginMessage(panel, message, isError = true) {
   note.dataset.state = isError ? "error" : "success";
 }
 
-function getCredentials(identifier, password) {
-  const email = identifier.trim().toLowerCase();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-    throw new Error("برای این نقش ایمیل معتبر و رمز عبور حساب را وارد کنید.");
-  }
-  return { email, password };
-}
-
 export function initLoginPage() {
   document.querySelectorAll(".login-form").forEach((panel) => {
-    const username = panel.querySelector('input[type="email"], input[type="text"]');
+    const username = panel.querySelector('input[type="text"], input[type="email"]');
     const password = panel.querySelector('input[type="password"]');
     const submit = panel.querySelector(".submit-link");
-    const role = panel.dataset.loginRole || (panel.id === "admin-login" ? "admin" : panel.id.replace("-login", ""));
 
-    if (!username || !password || !submit || !ROLE_ROUTES[role]) return;
+    if (!username || !password || !submit) return;
 
     submit.addEventListener("click", async (event) => {
       event.preventDefault();
@@ -48,40 +39,36 @@ export function initLoginPage() {
       const secret = password.value;
 
       if (!identifier || !secret) {
-        showLoginMessage(panel, role === "admin" ? "نام کاربری و رمز عبور را کامل وارد کنید." : "ایمیل و رمز عبور را کامل وارد کنید.");
+        showLoginMessage(panel, "نام کاربری و رمز عبور را کامل وارد کنید.");
         (!identifier ? username : password).focus();
+        return;
+      }
+
+      if (identifier !== "admin" || secret !== "admin") {
+        showLoginMessage(panel, "نام کاربری یا رمز عبور اشتباه است.");
+        password.focus();
         return;
       }
 
       submit.classList.add("is-loading");
       submit.setAttribute("aria-disabled", "true");
-      showLoginMessage(panel, "در حال بررسی اطلاعات ورود...", false);
+      showLoginMessage(panel, "در حال ورود به پنل مدیریت...", false);
 
       try {
-        let authenticatedUser;
+        const { data: loginData, error: loginError } = await supabase.functions.invoke(
+          "admin-demo-login",
+          { body: { username: "admin", password: "admin" } }
+        );
+        if (loginError) throw loginError;
 
-        if (role === "admin") {
-          const { data: loginData, error: loginError } = await supabase.functions.invoke(
-            "admin-demo-login",
-            { body: { username: identifier, password: secret } }
-          );
-          if (loginError) throw loginError;
+        const { data: verified, error: verifyError } = await supabase.auth.verifyOtp({
+          email: loginData.email,
+          token_hash: loginData.token_hash,
+          type: "magiclink"
+        });
+        if (verifyError) throw verifyError;
 
-          const { data: verified, error: verifyError } = await supabase.auth.verifyOtp({
-            email: loginData.email,
-            token_hash: loginData.token_hash,
-            type: "magiclink"
-          });
-          if (verifyError) throw verifyError;
-          authenticatedUser = verified.user;
-        } else {
-          const { data, error } = await supabase.auth.signInWithPassword(
-            getCredentials(identifier, secret)
-          );
-          if (error) throw error;
-          authenticatedUser = data.user;
-        }
-
+        const authenticatedUser = verified.user;
         if (!authenticatedUser) {
           throw new Error("ورود انجام نشد. دوباره تلاش کنید.");
         }
@@ -94,16 +81,16 @@ export function initLoginPage() {
 
         if (profileError) throw profileError;
 
-        if (!profile || profile.role !== role) {
+        if (!profile || profile.role !== "admin") {
           await supabase.auth.signOut();
-          throw new Error("این حساب اجازه ورود به پنل انتخاب‌شده را ندارد.");
+          throw new Error("حساب مدیر مدرسه در سامانه آماده نیست.");
         }
 
-        window.location.assign(ROLE_ROUTES[role]);
+        window.location.assign(ROLE_ROUTES.admin);
       } catch (error) {
         showLoginMessage(
           panel,
-          error?.message || "ورود انجام نشد. اطلاعات را بررسی و دوباره تلاش کنید."
+          error?.message || "ورود مدیر انجام نشد. دوباره تلاش کنید."
         );
       } finally {
         submit.classList.remove("is-loading");
