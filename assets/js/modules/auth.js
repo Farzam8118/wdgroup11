@@ -28,7 +28,7 @@ function showLoginMessage(panel, message, isError = true) {
 function getCredentials(identifier, password) {
   const email = identifier.trim().toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-    throw new Error("ایمیل معتبر حساب را وارد کنید.");
+    throw new Error("برای این نقش ایمیل معتبر و رمز عبور حساب را وارد کنید.");
   }
   return { email, password };
 }
@@ -38,7 +38,7 @@ export function initLoginPage() {
     const username = panel.querySelector('input[type="email"], input[type="text"]');
     const password = panel.querySelector('input[type="password"]');
     const submit = panel.querySelector(".submit-link");
-    const role = panel.id.replace("-login", "");
+    const role = panel.dataset.loginRole || (panel.id === "admin-login" ? "admin" : panel.id.replace("-login", ""));
 
     if (!username || !password || !submit || !ROLE_ROUTES[role]) return;
 
