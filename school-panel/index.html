@@ -856,7 +856,8 @@
             }
         }
     </style>
-    <link rel="stylesheet" href="../assets/css/interactive.css">
+  <link rel="stylesheet" href="../assets/css/app-features.css
+  <link rel="stylesheet" href="../assets/css/interactive.css">">
 </head>
 
 <body>
@@ -920,6 +921,21 @@
             <a href="#announcements" class="nav-link">
                 <span class="nav-symbol">◉</span>
                 اطلاعیه‌ها
+            </a>
+
+            <a href="#announcements" class="nav-link">
+                <span class="nav-symbol">◉</span>
+                اطلاعیه‌ها
+            </a>
+
+            <a href="#messages" class="nav-link">
+                <span class="nav-symbol">✉</span>
+                پیام‌های والدین و دانش‌آموزان
+            </a>
+
+            <a href="#finance" class="nav-link">
+                <span class="nav-symbol">＄</span>
+                شهریه و صورتحساب‌ها
             </a>
 
             <a href="#reports" class="nav-link">
@@ -1552,6 +1568,34 @@
                 </article>
             </section>
 
+            <!-- پیام‌ها -->
+            <section id="messages">
+                <h2 class="section-heading">پیام‌های والدین و دانش‌آموزان</h2>
+                <article class="card">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title">صندوق پیام مدرسه</h2>
+                            <div class="card-description">گفت‌وگوهای خصوصی که به حساب مدیر متصل شده‌اند</div>
+                        </div>
+                    </div>
+                    <p class="page-description">با انتخاب هر گفت‌وگو می‌توانید پاسخ دهید. فقط اعضای همان گفت‌وگو به پیام‌ها دسترسی دارند.</p>
+                </article>
+            </section>
+
+            <!-- شهریه و صورتحساب‌ها -->
+            <section id="finance">
+                <h2 class="section-heading">شهریه و صورتحساب‌ها</h2>
+                <article class="card">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title">مدیریت مالی دانش‌آموزان</h2>
+                            <div class="card-description">صورتحساب‌های ثبت‌شده و وضعیت پرداخت هر دانش‌آموز</div>
+                        </div>
+                    </div>
+                    <p class="page-description">پس از ثبت صورتحساب، والدین می‌توانند مبلغ و مهلت پرداخت را در پنل خود مشاهده کنند. ثبت پرداخت آنلاین در فاز بعدی انجام می‌شود.</p>
+                </article>
+            </section>
+
             <!-- گزارش ها -->
             <section id="reports">
                 <h2 class="section-heading">گزارش‌های مدیریتی</h2>
@@ -1579,8 +1623,6 @@
     </main>
 
 </div>
-<script src="../assets/js/store.js" defer></script>
-<script src="../assets/js/app.js" defer></script>
-<script src="../assets/js/admin.js" defer></script>
+<script type="module" src="../assets/js/app.js"></script>
 </body>
 </html>

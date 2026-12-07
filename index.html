@@ -180,6 +180,13 @@
       text-decoration: none;
     }
 
+    .login-hint {
+      margin-top: 9px;
+      color: #aab5ca;
+      font-size: 11px;
+      line-height: 1.9;
+    }
+
     .login-note {
       margin-top: 30px;
       color: #8491aa;
@@ -253,7 +260,8 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="./assets/css/interactive.css">
+  <link rel="stylesheet" href="./assets/css/app-features.css
+  <link rel="stylesheet" href="./assets/css/interactive.css">">
 </head>
 
 <body>
@@ -297,8 +305,9 @@
     <section id="admin-login" class="login-form">
       <h3>ورود مدیر مدرسه</h3>
 
-      <label>نام کاربری</label>
-      <input type="text" placeholder="نام کاربری مدیر">
+      <label>ایمیل حساب مدیر</label>
+      <input type="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="ایمیل ثبت‌شده در Supabase">
+      <p class="login-hint">برای ورود، ایمیل واقعی حساب خود را وارد کنید؛ «admin» نام کاربری پیش‌فرض نیست.</p>
 
       <label>رمز عبور</label>
       <input type="password" placeholder="رمز عبور مدیر">
@@ -314,8 +323,8 @@
     <section id="student-login" class="login-form">
       <h3>ورود دانش‌آموز</h3>
 
-      <label>نام کاربری</label>
-      <input type="text" placeholder="نام کاربری دانش‌آموز">
+      <label>ایمیل حساب دانش‌آموز</label>
+      <input type="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="ایمیل ثبت‌شده در Supabase">
 
       <label>رمز عبور</label>
       <input type="password" placeholder="رمز عبور دانش‌آموز">
@@ -331,8 +340,8 @@
     <section id="parent-login" class="login-form">
       <h3>ورود والدین</h3>
 
-      <label>نام کاربری</label>
-      <input type="text" placeholder="نام کاربری والدین">
+      <label>ایمیل حساب والدین</label>
+      <input type="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="ایمیل ثبت‌شده در Supabase">
 
       <label>رمز عبور</label>
       <input type="password" placeholder="رمز عبور والدین">
@@ -345,7 +354,7 @@
     </section>
 
     <p class="login-note">
-      نسخه نمایشی پروژه مدیریت مدرسه
+      ورود به سامانه با ایمیل و رمز عبور حساب ثبت‌شده در Supabase انجام می‌شود.
     </p>
 
     <footer class="footer">
@@ -353,6 +362,6 @@
     </footer>
 
   </main>
-<script src="./assets/js/app.js" defer></script>
+<script type="module" src="./assets/js/app.js"></script>
 </body>
 </html>
