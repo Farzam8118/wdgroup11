@@ -62,7 +62,6 @@ export function initLoginPage() {
         if (loginError) throw loginError;
 
         const { data: verified, error: verifyError } = await supabase.auth.verifyOtp({
-          email: loginData.email,
           token_hash: loginData.token_hash,
           type: "magiclink"
         });
