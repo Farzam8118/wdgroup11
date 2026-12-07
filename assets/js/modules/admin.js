@@ -323,7 +323,36 @@ function addAccount(role) {
       const { data, error } = await supabase.functions.invoke("admin-create-user", {
         body: payload
       });
-      if (error) throw error;
+
+      if (error) {
+        const response = error.context;
+        const responseBody =
+          response && typeof response.clone === "function"
+            ? await response.clone().json().catch(() => null)
+            : null;
+        const serverMessage =
+          typeof responseBody?.error === "string" ? responseBody.error : "";
+
+        const translatedMessages = {
+          "Full name and a valid email address are required.": "نام کامل و ایمیل معتبر لازم است.",
+          "Use a password with at least 10 characters.": "رمز عبور باید حداقل ۱۰ نویسه داشته باشد.",
+          "Role must be teacher, student, or parent.": "نقش انتخاب‌شده معتبر نیست.",
+          "Student number is required for student accounts.": "برای حساب دانش‌آموز، شماره دانش‌آموزی لازم است.",
+          "Only an administrator can create accounts.": "فقط مدیر سامانه اجازه ساخت حساب دارد.",
+          "Your session is invalid or expired.": "نشست ورود منقضی شده است؛ دوباره وارد شوید."
+        };
+
+        if (serverMessage) {
+          throw new Error(translatedMessages[serverMessage] || serverMessage);
+        }
+
+        if (error.name === "FunctionsFetchError") {
+          throw new Error("ارتباط با سرویس ساخت حساب برقرار نشد. اتصال اینترنت و سرویس پشتیبان را بررسی کنید.");
+        }
+
+        throw new Error("سرویس ساخت حساب درخواست را نپذیرفت. اطلاعات واردشده را بررسی کنید.");
+      }
+
       if (data?.error) throw new Error(data.error);
       showToast(`حساب ${roleTitles[role]} ساخته شد.`);
       if (role === "student") {
