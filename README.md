@@ -1,3 +1,4 @@
+
 # Research and Development (R&D)
 
 ## 1. Project Overview
@@ -9,7 +10,7 @@ The project provides separate interfaces for three user roles:
 - Parent
 
 ## 2. Project Objectives
-The main objectives of this project are:
+The main objectives of the project are:
 - Designing a user-friendly school management interface.
 - Providing separate dashboards for different user roles.
 - Improving the organization and accessibility of school-related information.
@@ -29,6 +30,7 @@ The project focuses on web technologies, including:
 - HTML5
 - CSS3
 - Tailwind CSS
+- JavaScript (ES6+)
 
 ## 5. Development Process
 The development process was divided into the following stages:
@@ -41,9 +43,9 @@ The development process was divided into the following stages:
 6. Reviewing and improving the user interface.
 
 ## 6. Current Project Scope
-The current version focuses primarily on the front-end interface and visual demonstration of the system.
+The current version includes interactive front-end demonstration features: student record management, grade and attendance entry, school announcements, demo messaging, homework status updates, and CSV exports.
 
-The login forms and dashboard navigation are intended for demonstration purposes. Full backend integration, database connectivity, and real user authentication are not included in the current prototype.
+Demo data is stored in the browser's local storage. It is not a shared database and is not synchronized between different devices or browsers. Login forms only perform basic empty-field validation; they do not provide real authentication or authorization. Full backend integration and secure account management remain future work.
 
 ## 7. Limitations
 Current limitations include:
@@ -61,6 +63,9 @@ Potential improvements include:
 - Adding grade and academic performance management.
 - Implementing messaging and notifications.
 - Improving dashboard functionality.
+- Connecting all three roles to a shared database with secure role-based access.
+- Adding real-time notifications, QR-based attendance, and AI-assisted study guidance.
+- Supporting PDF reports, secure file uploads, and teacher-parent communication.
 
 ## 9. Conclusion
 This project provides a foundation for a School Management System by focusing on user roles, interface design, and responsive web development.
